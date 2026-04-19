@@ -1,0 +1,81 @@
+.blk {
+  position: relative;
+  min-height: 2px;
+}
+
+.blk.parent.root {
+  outline: none;
+}
+
+.blk.sel:not(.root)::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.blk.dim .empty-hint {
+  display: none;
+}
+
+.drag-shell {
+  position: relative;
+}
+
+.strip {
+  width: 100%;
+}
+
+.drop {
+  min-height: 48px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.drop.cdk-drop-list-dragging .drag-shell {
+  opacity: 0.85;
+}
+
+.empty-hint {
+  text-align: center;
+  padding: 28px 12px;
+  font-size: 13px;
+  color: #64748b;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.empty-hint.inner {
+  padding: 18px;
+  font-size: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
+.col {
+  flex: 1 1 240px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  width: 100%;
+  display: block;
+  background: #000;
+}
+
+a {
+  display: inline-block;
+}

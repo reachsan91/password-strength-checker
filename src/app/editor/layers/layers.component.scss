@@ -1,0 +1,41 @@
+.layers h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.layer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #334155;
+}
+
+.layer-row:hover {
+  background: #f1f5f9;
+}
+
+.layer-row.active {
+  background: #e0f2fe;
+  color: #0c4a6e;
+}
+
+.tag {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  font-size: 10px;
+  color: #94a3b8;
+}

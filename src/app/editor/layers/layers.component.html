@@ -1,0 +1,6 @@
+<div class="layers">
+  <h2>Layers</h2>
+  @if (page(); as p) {
+    <app-layer-node [node]="p.root" [depth]="0" />
+  }
+</div>

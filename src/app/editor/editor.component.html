@@ -1,0 +1,19 @@
+<div class="studio" [class.preview]="editor.mode() === 'preview'">
+  <app-toolbar />
+  <div class="work" cdkDropListGroup>
+    <aside class="panel left">
+      @if (editor.mode() === 'edit') {
+        <app-palette />
+      }
+    </aside>
+    <main class="stage">
+      <app-canvas />
+    </main>
+    <aside class="panel right">
+      @if (editor.mode() === 'edit') {
+        <app-inspector />
+        <app-layers />
+      }
+    </aside>
+  </div>
+</div>

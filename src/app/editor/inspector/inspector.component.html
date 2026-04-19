@@ -1,0 +1,171 @@
+<div class="inspector">
+  <h2>Design</h2>
+  @if (selected(); as b) {
+    <div class="field">
+      <label>Type</label>
+      <div class="readonly">{{ b.type }}</div>
+    </div>
+
+    @switch (b.type) {
+      @case ('heading') {
+        <div class="field">
+          <label>Text</label>
+          <textarea
+            rows="2"
+            [ngModel]="strProp('text')"
+            (ngModelChange)="patchProp('text', $event)"
+          ></textarea>
+        </div>
+        <div class="field row2">
+          <div>
+            <label>Level</label>
+            <select
+              [ngModel]="numProp('level') || 2"
+              (ngModelChange)="patchProp('level', +$event)"
+            >
+              <option [value]="1">H1</option>
+              <option [value]="2">H2</option>
+              <option [value]="3">H3</option>
+            </select>
+          </div>
+          <div>
+            <label>Align</label>
+            <select [ngModel]="strProp('align')" (ngModelChange)="patchProp('align', $event)">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </div>
+      }
+      @case ('paragraph') {
+        <div class="field">
+          <label>Text</label>
+          <textarea
+            rows="4"
+            [ngModel]="strProp('text')"
+            (ngModelChange)="patchProp('text', $event)"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label>Align</label>
+          <select [ngModel]="strProp('align')" (ngModelChange)="patchProp('align', $event)">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+      }
+      @case ('image') {
+        <div class="field">
+          <label>Image URL</label>
+          <input
+            type="url"
+            [ngModel]="strProp('src')"
+            (ngModelChange)="patchProp('src', $event)"
+          />
+        </div>
+        <div class="field">
+          <label>Alt text</label>
+          <input [ngModel]="strProp('alt')" (ngModelChange)="patchProp('alt', $event)" />
+        </div>
+      }
+      @case ('button') {
+        <div class="field">
+          <label>Label</label>
+          <input [ngModel]="strProp('label')" (ngModelChange)="patchProp('label', $event)" />
+        </div>
+        <div class="field">
+          <label>Link</label>
+          <input [ngModel]="strProp('href')" (ngModelChange)="patchProp('href', $event)" />
+        </div>
+        <div class="field">
+          <label>Align</label>
+          <select [ngModel]="strProp('align')" (ngModelChange)="patchProp('align', $event)">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+      }
+      @case ('video') {
+        <div class="field">
+          <label>Embed URL</label>
+          <input [ngModel]="strProp('embedUrl')" (ngModelChange)="patchProp('embedUrl', $event)" />
+        </div>
+      }
+      @case ('spacer') {
+        <div class="field">
+          <label>Height (px)</label>
+          <input
+            type="number"
+            [ngModel]="numProp('height') || 32"
+            (ngModelChange)="patchProp('height', $event); patchStyle('height', $event + 'px')"
+          />
+        </div>
+      }
+    }
+
+    <div class="divider"></div>
+    <h3>Layout &amp; style</h3>
+
+    @if (acceptsChildren(b.type)) {
+      <div class="field">
+        <label>Background</label>
+        <input type="text" [ngModel]="strStyle('background')" (ngModelChange)="patchStyle('background', $event)" />
+      </div>
+      <div class="field">
+        <label>Padding</label>
+        <input type="text" [ngModel]="strStyle('padding')" (ngModelChange)="patchStyle('padding', $event)" />
+      </div>
+    }
+
+    @if (b.type === 'container') {
+      <div class="field">
+        <label>Max width</label>
+        <input type="text" [ngModel]="strStyle('maxWidth')" (ngModelChange)="patchStyle('maxWidth', $event)" />
+      </div>
+    }
+
+    @if (b.type === 'heading' || b.type === 'paragraph') {
+      <div class="field">
+        <label>Text color</label>
+        <input type="text" [ngModel]="strStyle('color')" (ngModelChange)="patchStyle('color', $event)" />
+      </div>
+      <div class="field">
+        <label>Font size</label>
+        <input type="text" [ngModel]="strStyle('fontSize')" (ngModelChange)="patchStyle('fontSize', $event)" />
+      </div>
+    }
+
+    @if (b.type === 'button') {
+      <div class="field row2">
+        <div>
+          <label>BG</label>
+          <input type="text" [ngModel]="strStyle('background')" (ngModelChange)="patchStyle('background', $event)" />
+        </div>
+        <div>
+          <label>Text</label>
+          <input type="text" [ngModel]="strStyle('color')" (ngModelChange)="patchStyle('color', $event)" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Radius</label>
+        <input
+          type="text"
+          [ngModel]="strStyle('borderRadius')"
+          (ngModelChange)="patchStyle('borderRadius', $event)"
+        />
+      </div>
+    }
+
+    @if (b.type === 'section') {
+      <div class="field">
+        <label>Min height</label>
+        <input type="text" [ngModel]="strStyle('minHeight')" (ngModelChange)="patchStyle('minHeight', $event)" />
+      </div>
+    }
+  } @else {
+    <p class="empty">Select an element on the canvas to edit its properties.</p>
+  }
+</div>

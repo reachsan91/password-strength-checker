@@ -1,0 +1,14 @@
+<div
+  class="layer-row"
+  [style.paddingLeft.px]="8 + depth() * 12"
+  [class.active]="isSel(node().id)"
+  (click)="select(node().id, $event)"
+>
+  <span class="tag">{{ node().type }}</span>
+  <span class="id">{{ node().id.slice(0, 6) }}…</span>
+</div>
+@if (node().children?.length) {
+  @for (c of node().children!; track c.id) {
+    <app-layer-node [node]="c" [depth]="depth() + 1" />
+  }
+}

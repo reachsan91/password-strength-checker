@@ -1,0 +1,84 @@
+<header class="bar">
+  <div class="brand">
+    <span class="logo">◆</span>
+    <div>
+      <div class="name">Studio</div>
+      <div class="sub">Visual site builder</div>
+    </div>
+  </div>
+
+  <div class="pages">
+    <label class="sr-only" for="page-select">Page</label>
+    <select
+      id="page-select"
+      [value]="site().currentPageIndex"
+      (change)="onPageChange($any($event.target).value)"
+    >
+      @for (p of site().pages; track p.id; let i = $index) {
+        <option [value]="i">{{ p.name }}</option>
+      }
+    </select>
+    <button type="button" class="ghost" (click)="addPage()">+ Page</button>
+    <button type="button" class="ghost" (click)="duplicatePage()">Duplicate</button>
+  </div>
+
+  <div class="history">
+    <button type="button" class="ghost" [disabled]="!editor.canUndo()" (click)="undo()">Undo</button>
+    <button type="button" class="ghost" [disabled]="!editor.canRedo()" (click)="redo()">Redo</button>
+  </div>
+
+  <div class="devices">
+    <button
+      type="button"
+      class="ghost"
+      [class.on]="editor.viewport() === 'desktop'"
+      (click)="setViewport('desktop')"
+    >
+      Desktop
+    </button>
+    <button
+      type="button"
+      class="ghost"
+      [class.on]="editor.viewport() === 'tablet'"
+      (click)="setViewport('tablet')"
+    >
+      Tablet
+    </button>
+    <button
+      type="button"
+      class="ghost"
+      [class.on]="editor.viewport() === 'mobile'"
+      (click)="setViewport('mobile')"
+    >
+      Mobile
+    </button>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="ghost" (click)="togglePreview()">
+      {{ editor.mode() === 'preview' ? 'Edit' : 'Preview' }}
+    </button>
+    <button type="button" class="ghost" (click)="exportJson()">Export JSON</button>
+    <button type="button" class="primary" (click)="openImport()">Import</button>
+    <input
+      #fileInput
+      type="file"
+      accept="application/json"
+      class="hidden"
+      (change)="onImportFile($event)"
+    />
+  </div>
+</header>
+
+@if (site().pages.length) {
+  <div class="rename-row">
+    @for (p of site().pages; track p.id; let i = $index) {
+      @if (i === site().currentPageIndex) {
+        <label>
+          Page name
+          <input type="text" [value]="p.name" (change)="rename($event, i)" />
+        </label>
+      }
+    }
+  </div>
+}

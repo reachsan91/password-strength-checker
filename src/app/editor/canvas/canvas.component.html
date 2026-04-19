@@ -1,0 +1,13 @@
+@if (page(); as p) {
+  <div
+    class="frame"
+    [class.desktop]="viewport() === 'desktop'"
+    [class.tablet]="viewport() === 'tablet'"
+    [class.mobile]="viewport() === 'mobile'"
+    [class.preview]="mode() === 'preview'"
+  >
+    <div class="page-surface" (click)="clearSelection($event)">
+      <app-block-renderer [node]="p.root" [isRoot]="true" />
+    </div>
+  </div>
+}

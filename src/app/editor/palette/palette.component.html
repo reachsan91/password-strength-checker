@@ -1,0 +1,32 @@
+<div class="palette">
+  <div class="palette-head">
+    <h2>Add</h2>
+    <p>Drag onto the page or click to insert near your selection.</p>
+  </div>
+
+  <div
+    class="widget-list"
+    cdkDropList
+    [id]="paletteId"
+    [cdkDropListSortingDisabled]="true"
+  >
+    @for (w of items; track w.type) {
+      <div class="widget" cdkDrag [cdkDragData]="payload(w.type)">
+        <button
+          type="button"
+          class="quick"
+          (mousedown)="$event.stopPropagation()"
+          (click)="quickAdd(w.type); $event.stopPropagation()"
+          title="Add without dragging"
+        >
+          +
+        </button>
+        <div class="glyph" aria-hidden="true">{{ w.icon }}</div>
+        <div class="meta">
+          <div class="t">{{ w.title }}</div>
+          <div class="d">{{ w.desc }}</div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

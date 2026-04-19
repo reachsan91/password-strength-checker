@@ -1,0 +1,156 @@
+@let n = node();
+
+@if (canHold(n.type)) {
+  <div
+    class="blk parent"
+    [class.root]="isRoot()"
+    [class.sel]="isSelected(n.id) && !isRoot()"
+    [class.dim]="mode() === 'preview'"
+    (click)="onSelect($event, n.id)"
+  >
+    @switch (n.type) {
+      @case ('section') {
+        <section class="strip" [ngStyle]="n.style">
+          <div
+            class="drop"
+            cdkDropList
+            [id]="'drop-' + n.id"
+            (cdkDropListDropped)="onDrop($event, n.id)"
+          >
+            @for (c of n.children; track c.id) {
+              <div class="drag-shell" cdkDrag [cdkDragData]="dragData(c)">
+                <app-block-renderer [node]="c" />
+              </div>
+            }
+            @if (showDropZone()) {
+              <div class="empty-hint">Drop widgets here</div>
+            }
+          </div>
+        </section>
+      }
+      @case ('container') {
+        <div class="container" [ngStyle]="n.style">
+          <div
+            class="drop"
+            cdkDropList
+            [id]="'drop-' + n.id"
+            (cdkDropListDropped)="onDrop($event, n.id)"
+          >
+            @for (c of n.children; track c.id) {
+              <div class="drag-shell" cdkDrag [cdkDragData]="dragData(c)">
+                <app-block-renderer [node]="c" />
+              </div>
+            }
+            @if (showDropZone()) {
+              <div class="empty-hint inner">Drop content here</div>
+            }
+          </div>
+        </div>
+      }
+      @case ('columns') {
+        <div class="columns" [ngStyle]="n.style">
+          <div
+            class="drop row"
+            cdkDropList
+            [id]="'drop-' + n.id"
+            (cdkDropListDropped)="onDrop($event, n.id)"
+          >
+            @for (c of n.children; track c.id) {
+              <div class="drag-shell col" cdkDrag [cdkDragData]="dragData(c)">
+                <app-block-renderer [node]="c" />
+              </div>
+            }
+          </div>
+        </div>
+      }
+      @case ('column') {
+        <div class="column" [ngStyle]="n.style">
+          <div
+            class="drop"
+            cdkDropList
+            [id]="'drop-' + n.id"
+            (cdkDropListDropped)="onDrop($event, n.id)"
+          >
+            @for (c of n.children; track c.id) {
+              <div class="drag-shell" cdkDrag [cdkDragData]="dragData(c)">
+                <app-block-renderer [node]="c" />
+              </div>
+            }
+            @if (showDropZone()) {
+              <div class="empty-hint inner">Add blocks</div>
+            }
+          </div>
+        </div>
+      }
+      @case ('box') {
+        <div class="box" [ngStyle]="n.style">
+          <div
+            class="drop"
+            cdkDropList
+            [id]="'drop-' + n.id"
+            (cdkDropListDropped)="onDrop($event, n.id)"
+          >
+            @for (c of n.children; track c.id) {
+              <div class="drag-shell" cdkDrag [cdkDragData]="dragData(c)">
+                <app-block-renderer [node]="c" />
+              </div>
+            }
+            @if (showDropZone()) {
+              <div class="empty-hint inner">Stack elements</div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <div
+    class="blk leaf"
+    [class.sel]="isSelected(n.id)"
+    [class.dim]="mode() === 'preview'"
+    (click)="onSelect($event, n.id)"
+  >
+    @switch (n.type) {
+      @case ('heading') {
+        @let lvl = $any(n.props)['level'] ?? 2;
+        @let text = $any(n.props)['text'] ?? '';
+        @switch (lvl) {
+          @case (1) {
+            <h1 [ngStyle]="n.style">{{ text }}</h1>
+          }
+          @case (3) {
+            <h3 [ngStyle]="n.style">{{ text }}</h3>
+          }
+          @default {
+            <h2 [ngStyle]="n.style">{{ text }}</h2>
+          }
+        }
+      }
+      @case ('paragraph') {
+        <p [ngStyle]="n.style">{{ $any(n.props)['text'] }}</p>
+      }
+      @case ('image') {
+        <img [src]="$any(n.props)['src']" [alt]="$any(n.props)['alt']" [ngStyle]="n.style" />
+      }
+      @case ('button') {
+        <div [style.textAlign]="$any($any(n.props)['align'] ?? 'left')">
+          <a [href]="$any(n.props)['href']" [ngStyle]="n.style">{{ $any(n.props)['label'] }}</a>
+        </div>
+      }
+      @case ('divider') {
+        <hr [ngStyle]="n.style" />
+      }
+      @case ('spacer') {
+        <div [ngStyle]="n.style"></div>
+      }
+      @case ('video') {
+        <iframe
+          [src]="safeVideoUrl($any($any(n.props)['embedUrl'] ?? ''))"
+          [ngStyle]="n.style"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      }
+    }
+  </div>
+}
